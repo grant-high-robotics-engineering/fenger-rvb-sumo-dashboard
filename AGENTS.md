@@ -72,6 +72,8 @@ No build step. Bun bundles HTML files (including any `.tsx`/`.css` imports) auto
 
 All sheet data is fetched from a single Google Apps Script endpoint (`APPS_SCRIPT_URL`) with a `token=fengermanagementsystem` query param. The script returns JSON with both match and on-deck data.
 
+The URL is not committed: `APPS_SCRIPT_BASE` is the literal `SCRIPT_URL_PLACEHOLDER`, and `.github/workflows/windows-release.yml` replaces it with the `SCRIPT_URL` repo secret before building. Sheet loads and exports only work in release builds, not when running from source.
+
 Response shape:
 ```json
 { "matchNumber", "blueTeamNumber", "redTeamNumber", "blueTeamName", "redTeamName", "blueTeamMembers", "redTeamMembers", "blueOnDeck", "redOnDeck" }

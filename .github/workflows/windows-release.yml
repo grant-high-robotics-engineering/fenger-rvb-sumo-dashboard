@@ -17,6 +17,22 @@ jobs:
         with:
           bun-version: 1.4.4
 
+      - name: Set URL
+        shell: bash
+        env:
+          SCRIPT_URL: ${{ secrets.SCRIPT_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SCRIPT_URL" ]; then
+            echo "SCRIPT_URL secret is not set"
+            exit 1
+          fi
+          sed -i "s|SCRIPT_URL_PLACEHOLDER|$SCRIPT_URL|g" index.ts
+          if grep -q SCRIPT_URL_PLACEHOLDER index.ts; then
+            echo "Placeholder was not replaced"
+            exit 1
+          fi
+
       - name: Install dependencies
         run: bun install --frozen-lockfile
 

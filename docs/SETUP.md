@@ -83,8 +83,7 @@ Bun automatically loads `.env` files. You can create a `.env` file in the projec
 PORT=8080
 ```
 
-> **Note:** The Apps Script URL and token are hardcoded in `index.ts`. If you need to change them, edit the source directly:
-> - `APPS_SCRIPT_BASE` - the Google Apps Script web app URL
+> **Note:** The Apps Script URL is not in the source. `APPS_SCRIPT_BASE` in `index.ts` is the placeholder `SCRIPT_URL_PLACEHOLDER`, which the Windows release workflow replaces with the `SCRIPT_URL` repo secret at build time. Running from source therefore can't load the sheet or export results; use a release build for that. The token is still hardcoded:
 > - `TOKEN` - the shared secret for Apps Script authentication
 
 ### Google Sheets Integration
@@ -95,7 +94,7 @@ The Apps Script (`apps-script.gs`) reads from a Google Spreadsheet. To use your 
 2. Open **Extensions > Apps Script** and paste the contents of `apps-script.gs`.
 3. Update `SPREADSHEET_ID` in the script to your sheet's ID.
 4. Deploy the script as a **Web app** (Execute as: Me, Access: Anyone).
-5. Copy the deployed URL and update `APPS_SCRIPT_BASE` in `index.ts`.
+5. Copy the deployed URL into the `SCRIPT_URL` secret (GitHub repo **Settings > Secrets and variables > Actions**), then rerun the release workflow.
 
 #### Expected Sheet Structure
 
